@@ -54,17 +54,18 @@ pipeline {
 
         stage('Docker Hub Push') {
             steps {
-                echo 'Logging in and pushing image to Docker Hub'
+                echo 'Logging in to Docker Hub'
 
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-credentials',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_TOKEN'
-                )]) {
+                withCredentials([
+                    string(
+                        credentialsId: 'dockerhub-token-new',
+                        variable: 'DOCKER_TOKEN'
+                    )
+                ]) {
                     bat '''
                         @echo off
 
-                        echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
+                        echo %DOCKER_TOKEN% | docker login --username chiru2912 --password-stdin
 
                         if errorlevel 1 exit /b 1
 
