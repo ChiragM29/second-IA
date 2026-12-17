@@ -8,7 +8,7 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME = 'ChiragM29/second-ia'
+        IMAGE_NAME = 'chiru2912/second-ia'
         IMAGE_TAG = 'latest'
     }
 
