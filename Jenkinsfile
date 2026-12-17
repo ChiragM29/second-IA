@@ -16,28 +16,28 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                echo 'Checking out source code from GitHub'
+                echo 'Checking out source code'
                 checkout scm
             }
         }
 
         stage('Build and Test') {
             steps {
-                echo 'Building project and running JUnit tests'
+                echo 'Building and testing Java project'
                 bat 'mvn -B clean verify'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging Java application'
+                echo 'Packaging application'
                 bat 'mvn -B package'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Performing SonarQube code analysis'
+                echo 'Running SonarQube analysis'
 
                 withSonarQubeEnv('SonarQube') {
                     bat 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=second-IA'
@@ -64,7 +64,6 @@ pipeline {
                 ]) {
                     bat '''
                         @echo off
-
                         echo %DOCKER_TOKEN% | docker login --username chiru2912 --password-stdin
 
                         if errorlevel 1 exit /b 1
